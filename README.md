@@ -2,7 +2,7 @@
 
 An end-to-end Power BI project analysing **7,643 films released between 1980 and 2019** to understand what drives box-office success: genre, studio, budget, ratings and talent.
 
-> **Status:** 🚧 In progress. Data cleaning, data model and DAX measures are complete. The dashboard pages are being built next.
+A 3-page interactive report: **Overview**, **Genre & Studio Performance** and **What Drives Box Office Success?**
 
 ---
 
@@ -22,6 +22,25 @@ An end-to-end Power BI project analysing **7,643 films released between 1980 and
 - **Source:** [Movie Industry dataset on Kaggle](https://www.kaggle.com/datasets/danielgrijalvas/movies), saved in [`data/movies.csv`](data/movies.csv)
 - **Size:** 7,668 rows × 15 columns (name, rating, genre, year, released, score, votes, director, writer, star, country, budget, gross, company, runtime)
 - **Gross** is worldwide box office in nominal US dollars (not inflation-adjusted).
+
+---
+
+## 📊 Dashboard
+
+### 1. Overview
+KPI strip, box office gross over time, gross by genre and median ROI by budget band. A year slider and a decade slicer filter the whole page.
+
+![Overview page](images/01_overview.jpg)
+
+### 2. Genre & Studio Performance
+Genre scorecard (films, median ROI, hit rate, average score, gross), top 10 studios, median ROI by genre and hit rate by MPAA rating.
+
+![Genre and Studio page](images/02_genre_studio.jpg)
+
+### 3. What Drives Box Office Success?
+Budget vs gross for every film, median ROI by release year, and the top 10 directors and lead stars by gross.
+
+![What Drives Success page](images/03_what_drives_success.jpg)
 
 ---
 
@@ -67,11 +86,12 @@ One fact table, **Movies**, surrounded by six dimension tables, all joined **one
 | `ROI %` | Total Profit ÷ Total Budget |
 | `Median ROI %` | ROI of the *typical* film, not skewed by blockbusters |
 | `Avg Score` | Average IMDb-style rating |
+| `Gross ($B)` | Gross shown in billions, used in tables and Top 10 charts |
 | `Hit Rate %` | Share of films grossing **at least 2.5× their budget** (a common break-even rule, since budgets exclude marketing and cinemas keep part of ticket sales) |
 
 ---
 
-## 📊 Early Insights
+## 💡 Key Insights
 
 | Metric | Value |
 |---|---|
@@ -82,10 +102,15 @@ One fact table, **Movies**, surrounded by six dimension tables, all joined **one
 | Median ROI (typical film) | **83.1%** |
 | Hit Rate (≥ 2.5× budget) | **38.9%** |
 
-- **Blockbusters skew the average:** overall ROI (186.7%) is more than double the median (83.1%), so a few huge hits carry the industry.
-- **Horror has the best typical return** (≈205% median ROI), while **Action earns the most in total** (≈$241B gross).
-- **Mid-budget films ($10M–$40M) have the weakest median ROI** (≈53%), lower than both low-budget (<$10M, ≈102%) and big-budget ($100M+, ≈178%) films.
-- Only about **2 in 5 films** clear the 2.5× "truly profitable" bar.
+1. **Blockbusters skew the average.** Overall ROI (186.7%) is more than double the median (83.1%), so a small number of huge hits carry the industry.
+2. **Biggest is not the most efficient.** Action earns the most in total (~$241B gross), but **Horror (~205%)** and **Animation (~193%)** give the best typical return. Animation also has the highest hit rate (~58%).
+3. **The mid-budget trap.** Films budgeted at **$10M–$40M** have the weakest median ROI (~53%), lower than both low-budget (<$10M, ~102%) and big-budget ($100M+, ~178%) films.
+4. **Family-friendly ratings hit more often.** G-rated films clear the 2.5× bar ~52% of the time, against ~42% for PG and PG-13 and ~35% for R.
+5. **Budget is the strongest single driver of gross** (correlation ~0.74), while audience score is weak (~0.22). Spending more raises the ceiling, but does not guarantee a hit.
+6. **Returns have recovered since the 1990s.** Median ROI fell from ~57% in the 1980s to ~15% in the 1990s, then climbed to ~88% in the 2000s and ~155% in the 2010s, driven by franchise and global box office growth.
+7. **Studio and talent concentration.** Warner Bros. (~$56B) and Universal (~$52B) lead the studios. Steven Spielberg (~$9.6B) and Robert Downey Jr. (~$11.6B, lead roles) top the director and star rankings.
+
+> Note: gross is nominal (not inflation-adjusted) and budgets exclude marketing, so ROI here is a box-office view, not studio accounting profit.
 
 ---
 
@@ -102,14 +127,14 @@ One fact table, **Movies**, surrounded by six dimension tables, all joined **one
 ├── Movie_Industry_Analysis.pbix   # Power BI report and data model
 ├── data/
 │   └── movies.csv                 # Raw dataset from Kaggle
+├── images/                        # Dashboard screenshots
 └── README.md
 ```
 
 ---
 
-## 🔜 Next Steps
+## 🔜 Possible Extensions
 
-- [ ] Overview page: KPI cards, gross over time, genre breakdown
-- [ ] Genre & Studio performance page
-- [ ] "What drives success?" page: budget band vs ROI, score vs gross, top directors and stars
-- [ ] Dashboard screenshots added to this README
+- Adjust gross and budget for inflation to compare decades fairly
+- Add marketing spend estimates for a truer profit view
+- Publish to Power BI Service with scheduled refresh
